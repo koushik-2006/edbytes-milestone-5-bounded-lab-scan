@@ -1,0 +1,1 @@
+Optional only: run the supplied loopback server from the ethical-hacking starter if you choose to practise locally. A bounded command is nmap -sT -p 22,80,8765 127.0.0.1. It must target only your own machine and explicitly approved ports; no subnet, public-host, UDP or vulnerability scanning is required. Your actual output can differ from the synthetic fixture.
