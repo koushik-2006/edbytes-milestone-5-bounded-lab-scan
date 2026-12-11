@@ -1,3 +1,4 @@
 Synthetic worksheets, code and teaching assets in the official EdBytes starter pack (preserved in `official-starter/`) are provided by EdBytes under CC0 1.0 for unrestricted learning/reuse. No third-party brand, software or terminology licence is granted. Tool software retains its own licence.
 
 Repository documentation, scan-interpretation report, and standard-library validation utility created for EdBytes Cybersecurity Internship Milestone 5 are also released under CC0 1.0 Universal (Public Domain Dedication), preserving the original EdBytes starter pack licensing terms above.
+

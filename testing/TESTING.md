@@ -95,3 +95,4 @@ A small validation script written strictly with the Python 3 standard library (`
   Wrong value: False
   ```
 - **Optional local live scan (`official-starter/LOCAL-SCAN-OPTION.md`):** **NOT PERFORMED (optional stretch skipped).** Per `PASS-CHECKLIST.md` and `guide.md`, running a live `nmap` scan against a local training server is optional and not required for completion.
+

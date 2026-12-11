@@ -1,33 +1,60 @@
 # EdBytes Milestone 5 – Bounded Lab Scan Analysis (`edbytes-milestone-5-bounded-lab-scan`)
 
-EdBytes Cybersecurity Internship – Milestone 5: Analysis of a supplied synthetic localhost scan, port-state interpretation, service identification, defensive security recommendations, and testing documentation.
+EdBytes Cybersecurity Internship – Milestone 5: Synthetic localhost scan interpretation, port-state analysis, defensive security recommendations, and testing documentation.
 
-**Direct link to final report:** [`report/scan-interpretation-report.md`](report/scan-interpretation-report.md)
+**Direct link to final report (relative path):** [`report/scan-interpretation-report.md`](report/scan-interpretation-report.md)
+
+---
+
+## EdBytes Internship Details
+
+- **Program:** EdBytes Cybersecurity Internship
+- **Milestone:** Milestone 5 of 5 – Read a bounded lab scan (`TASK-CS-04`)
+- **Starter Revision:** `beginner-20261028`
+- **Official Starter Pack:** Preserved untouched inside [`official-starter/`](official-starter/)
+
+---
+
+## Milestone 5 Objective
+
+Interpret the supplied synthetic localhost scan (`official-starter/synthetic-scan.txt`) accurately using clear cybersecurity terminology, explain open and closed port states without claiming unverified vulnerabilities, recommend practical defensive checks, and verify interpretation handling through ordinary and boundary test cases.
 
 ---
 
 ## Project Overview
 
-This repository completes **Milestone 5 of 5 ("Read a bounded lab scan")** of the EdBytes Cybersecurity Internship. It documents a careful, evidence-based interpretation of the official EdBytes synthetic loopback scan (`official-starter/synthetic-scan.txt`), explains what reported port states and service labels mean (and do not prove), proposes defensive verification checks, and records standard-library validation tests on both ordinary and boundary cases.
-
-- **Internship:** EdBytes Cybersecurity Internship
-- **Milestone:** Milestone 5 of 5 – Read a bounded lab scan (`TASK-CS-04`, starter revision `beginner-20261028`)
-- **Official starter pack:** Preserved untouched inside [`official-starter/`](official-starter/)
-
----
-
-## Objective
-
-Interpret the supplied synthetic localhost scan (`official-starter/synthetic-scan.txt`) accurately using simple, professional cybersecurity terminology and recommend basic defensive security checks without fabricating scan data or claiming unverified vulnerabilities.
+This repository provides a complete, mentor-reviewable submission for Milestone 5. It preserves the official EdBytes starter pack unmodified, delivers a structured scan-interpretation report in [`report/scan-interpretation-report.md`](report/scan-interpretation-report.md), and includes a Python 3 standard-library validation utility ([`testing/validate_scan.py`](testing/validate_scan.py)) tested against both the official synthetic fixture and a separate boundary dummy sample ([`testing/TESTING.md`](testing/TESTING.md)).
 
 ---
 
 ## Scope and Ethical Considerations
 
-- **Bounded synthetic data only:** All analysis uses the official synthetic loopback fixture (`127.0.0.1`) supplied by EdBytes (`SYNTHETIC teaching fixture; no scan was executed`).
-- **No live scanning performed:** No public IP addresses, college networks, third-party hosts, or external devices were scanned. The optional local stretch in `official-starter/LOCAL-SCAN-OPTION.md` was intentionally skipped.
-- **Immutability of evidence:** All files inside `official-starter/` are preserved untouched as received from EdBytes.
-- **No unsupported vulnerability claims:** This repository never claims that the represented host is vulnerable based solely on an open port or service label.
+- **Bounded synthetic data only:** All analysis is strictly limited to the official synthetic loopback fixture (`127.0.0.1`) in [`official-starter/synthetic-scan.txt`](official-starter/synthetic-scan.txt) (`SYNTHETIC teaching fixture; no scan was executed`).
+- **No live scanning performed:** No public IP addresses, college networks, third-party systems, or other people's devices were scanned. The optional local stretch in `official-starter/LOCAL-SCAN-OPTION.md` was intentionally skipped.
+- **Official files preserved:** All original files in `official-starter/` remain untouched.
+- **Evidence-only reporting:** This project makes no claim that the represented host is vulnerable based solely on an open port or illustrative service label.
+
+---
+
+## Scan Observations Summary
+
+From [`official-starter/synthetic-scan.txt`](official-starter/synthetic-scan.txt) (`Target: loopback-only practice example 127.0.0.1`):
+
+| Port | State | Exact Reported Service Label | Meaning |
+|---|---|---|---|
+| `22/tcp` | `closed` | `ssh` | Reachable TCP port on `127.0.0.1`; no SSH service is currently listening. |
+| `80/tcp` | `closed` | `http` | Reachable TCP port on `127.0.0.1`; no HTTP service is currently listening. |
+| `8765/tcp` | `open` | `training-http` | An application is listening on loopback port `8765`, labelled illustratively as `training-http`. |
+
+An open port (`8765/tcp`) or illustrative service label/banner (`training-http`) does **not** prove a vulnerability. Confirming risk requires authorised inspection of the actual software, exact version, configuration, and vendor security advisories.
+
+---
+
+## Defensive Recommendations
+
+1. **Intended service exposure verification:** Confirm whether `8765/tcp` (`training-http`) is required, verify it binds strictly to `127.0.0.1` rather than `0.0.0.0`, restrict access with host firewall rules, or stop/disable it if unused.
+2. **Vendor patch status verification:** Identify the actual software product and exact version from authorised host/package records (never rely on scan labels alone), check official vendor security advisories, and apply supported updates.
+3. **Supporting hygiene:** Run intentional services under least-privilege accounts with secure configuration defaults, and periodically audit local listening sockets so `22/tcp` and `80/tcp` remain closed unless required.
 
 ---
 
@@ -60,47 +87,14 @@ edbytes-milestone-5-bounded-lab-scan/
 
 ---
 
-## How to Read the Scan Report
-
-1. Review the primary deliverable at [`report/scan-interpretation-report.md`](report/scan-interpretation-report.md).
-2. Compare the port/service table directly against the untouched source fixture [`official-starter/synthetic-scan.txt`](official-starter/synthetic-scan.txt).
-3. Review [`testing/TESTING.md`](testing/TESTING.md) to verify the executed ordinary and boundary validation tests and inspect [`testing/validate_scan.py`](testing/validate_scan.py).
-4. Cross-check all mandatory items against [`official-starter/PASS-CHECKLIST.md`](official-starter/PASS-CHECKLIST.md).
-
----
-
-## Key Observations
-
-From [`official-starter/synthetic-scan.txt`](official-starter/synthetic-scan.txt) (target `127.0.0.1`):
-
-| Port | State | Reported Service Label |
-|---|---|---|
-| `22/tcp` | `closed` | `ssh` |
-| `80/tcp` | `closed` | `http` |
-| `8765/tcp` | `open` | `training-http` |
-
-- `8765/tcp` is reported as `open` with illustrative label `training-http`, indicating an application listening on loopback port `8765`.
-- `22/tcp` (`ssh`) and `80/tcp` (`http`) are reported as `closed`, indicating the host's TCP stack is reachable on those ports with no active listener.
-- An open port or service banner/label does **not** prove a vulnerability; further authorised verification of actual software, versions, and configuration is required.
-
----
-
-## Defensive Recommendations
-
-1. **Verify intended exposure:** Confirm whether `8765/tcp` (`training-http`) is required, ensure it remains bound only to `127.0.0.1` (not `0.0.0.0`), restrict access with host firewall rules, or stop/disable it if unneeded.
-2. **Check vendor patch status:** Identify the actual product and exact version from authorised host records (not from the scan label alone), compare against official vendor advisories, and apply supported security updates.
-3. **Supporting checks:** Run intentional services with least privilege and secure settings, and periodically verify local listening sockets so unneeded ports (`22/tcp`, `80/tcp`) remain closed.
-
----
-
 ## Testing Summary
 
-Executed using Python 3 standard library (`testing/validate_scan.py`) with full logs in [`testing/TESTING.md`](testing/TESTING.md):
+Both required test cases were executed with [`testing/validate_scan.py`](testing/validate_scan.py) and documented in [`testing/TESTING.md`](testing/TESTING.md):
 
-- **Test 1 – Ordinary case (`official-starter/synthetic-scan.txt`):** **PASS.** Accurately parsed all 3 ports (`22/tcp closed ssh`, `80/tcp closed http`, `8765/tcp open training-http`) without altering the original fixture.
-- **Test 2 – Boundary / failure case (`testing/dummy-scan-missing-service.txt`):** **PASS.** On a separate dummy copy with a blank service label on `8765/tcp open`, the script recorded the service as `unknown` (`MISSING_LABEL -> treated as unknown`) rather than inventing a service name.
+- **Test Case 1 – Ordinary Case (`official-starter/synthetic-scan.txt`):** **PASS.** Parsed all 3 ports (`22/tcp closed ssh`, `80/tcp closed http`, `8765/tcp open training-http`) accurately without modifying the original file.
+- **Test Case 2 – Boundary / Failure Case (`testing/dummy-scan-missing-service.txt`):** **PASS.** On a separate dummy copy where the service label for `8765/tcp open` was removed, the validator flagged the missing field and recorded the service as `unknown` (`MISSING_LABEL -> treated as unknown`) without inventing a service name.
 
-To re-run the validation checks locally:
+Re-run both tests locally:
 
 ```powershell
 python testing/validate_scan.py official-starter/synthetic-scan.txt
@@ -109,17 +103,31 @@ python testing/validate_scan.py testing/dummy-scan-missing-service.txt
 
 ---
 
+## How to Access the Report
+
+- Open the final scan-interpretation report directly at [`report/scan-interpretation-report.md`](report/scan-interpretation-report.md).
+- Inspect the unmodified official scan output at [`official-starter/synthetic-scan.txt`](official-starter/synthetic-scan.txt).
+- Review executed test records and scripts in [`testing/TESTING.md`](testing/TESTING.md).
+
+---
+
 ## Completion Checklist
 
-- [x] Official EdBytes starter pack downloaded and preserved untouched in `official-starter/`.
-- [x] Documented loopback-only example (`official-starter/synthetic-scan.txt`) read and verified.
-- [x] Complete open and closed port table with exact reported service labels included in `report/scan-interpretation-report.md`.
-- [x] Explained open/closed port states and why an open port or banner does not prove a vulnerability.
-- [x] Included intended exposure, vendor patch status, and supporting defensive recommendations.
-- [x] Documented scan limitations and personal learning reflection.
-- [x] Executed and documented ordinary and boundary tests in `testing/TESTING.md`.
-- [x] Preserved licensing terms in `LICENSE.txt`.
-- [ ] Optional stretch (`official-starter/LOCAL-SCAN-OPTION.md` live loopback scan): *Skipped (optional, not required for completion).*
+- [x] Read the documented loopback-only example.
+- [x] List all actual open and closed ports.
+- [x] Include the exact reported service labels.
+- [x] Explain that an open port or banner does not prove a vulnerability.
+- [x] Suggest at least two defensive checks.
+- [x] Complete an ordinary test.
+- [x] Complete a relevant boundary or failure test using dummy data.
+- [x] Explain what was changed.
+- [x] Explain one thing learned.
+- [x] Provide one complete scan-interpretation report.
+- [x] Verify the report is readable and contains no unfinished placeholders.
+- [x] Verify all repository documentation links.
+- [x] Preserve the official starter files.
+
+*Optional stretch (`official-starter/LOCAL-SCAN-OPTION.md` live loopback scan): Skipped (optional and not required for completion).*
 
 ---
 

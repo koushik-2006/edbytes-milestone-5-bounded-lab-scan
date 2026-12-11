@@ -5,3 +5,4 @@ PORT     STATE  SERVICE (illustrative label only)
 80/tcp   closed http
 8765/tcp open   
 A service label is an observation, not proof of an exact version or vulnerability.
+
